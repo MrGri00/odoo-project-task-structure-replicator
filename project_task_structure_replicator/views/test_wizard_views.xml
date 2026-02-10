@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_project_task_structure_replicator_wizard_form" model="ir.ui.view">
+        <field name="name">project.task.structure.replicator.wizard.form</field>
+        <field name="model">project.task.structure.replicator.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Project Task Structure Replicator">
+                <group>
+                    <field name="name" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_test_ok" string="Test" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_project_task_structure_replicator_wizard" model="ir.actions.act_window">
+        <field name="name">Project Task Structure Replicator</field>
+        <field name="res_model">project.task.structure.replicator.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_project_task_structure_replicator_root" name="Task Structure Replicator" sequence="100"/>
+
+    <menuitem id="menu_project_task_structure_replicator" name="Replicate Structure" parent="menu_project_task_structure_replicator_root" action="action_project_task_structure_replicator_wizard" sequence="10"/>
+
+</odoo>
